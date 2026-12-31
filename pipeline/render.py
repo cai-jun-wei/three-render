@@ -29,7 +29,7 @@ async def main():
         print('ready', round(time.time()-TS,1), flush=True)
         pg.set_default_timeout(100000)
         if mode=='events':
-            ev=await pg.evaluate('window.__events'); json.dump(ev,open(ROOT+'/audio/events.json','w')); print(len(ev))
+            ev=await pg.evaluate('window.__events'); json.dump(ev,open(os.environ.get('EVENTS', ROOT+'/audio/events.json'),'w')); print(len(ev))
         elif mode=='still':
             for t in sys.argv[2].split(','):
                 t0=time.time(); await pg.evaluate(f'window.seekTo({t})')
