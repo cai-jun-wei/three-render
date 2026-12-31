@@ -1,0 +1,22 @@
+// ---------------- headlines ----------------
+const HL = [
+  [2.8, 4.62, '<div class="mid">没电 · 没人推</div>', 260],
+  [4.67, 6.55, '<div class="sm">水却往</div><div class="big o">高处走</div>', 220],
+  [7.53, 9.2, '<div class="sm">1个人 · 踩1整天</div>', 260],
+  [9.25, 10.6, '<div class="big r">5亩</div>', 230],
+  [10.66, 11.7, '<div class="mid">筒车 · 昼夜不停</div>', 260],
+  [11.73, 13.2, '<div class="big b">100亩</div><div class="sm">≈ 20个人的活</div>', 210],
+  [13.24, 14.55, '<div class="big o">筒车</div>', 210],
+  [14.6, 17.9, '<div class="sm">一千多年前</div><div class="mid">就在河边转</div>', 220],
+  [17.96, 20.1, '<div class="mid">拆开看</div>', 260],
+  [23.9, 27.8, '<div class="sm">第一步</div><div class="mid">筑坝 · 逼水</div>', 220],
+  [27.88, 31.8, '<div class="sm">水越急</div><div class="mid o">转得越有力</div>', 220],
+  [31.9, 35.25, '<div class="sm">秘密在</div><div class="mid o">竹筒的角度</div>', 220],
+  [35.3, 36.7, '<div class="sm">在水里</div><div class="mid b">① 勺子 · 舀</div>', 220],
+  [36.74, 38.02, '<div class="sm">往上走</div><div class="mid b">② 杯子 · 装</div>', 220],
+  [38.06, 41.9, '<div class="sm">转到顶</div><div class="mid o">③ 自己翻 · 倒</div>', 220],
+  [41.97, 45.6, '<div class="sm">不用水时</div><div class="mid">插木栓 · 停</div>', 220],
+  [45.65, 48.0, '<div class="sm">水推着轮</div><div class="mid o">轮送着水</div>', 220],
+  [48.06, 52.55, '<div class="sm">下集预告</div><div class="mid o">一个木箱子</div><div class="mid">吹出熔铁的火？</div>', 190],
+  [52.6, 99, '<div class="sm">关注我</div><div class="mid o">看更多古人的巧思</div>', 230],
+];
