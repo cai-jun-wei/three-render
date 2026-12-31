@@ -1,5 +1,5 @@
-import asyncio, json, sys, re, edge_tts
-sys.path.insert(0,'audio'); from script import SCENES, SUBS
+import asyncio, json, sys, re, os, edge_tts
+sys.path.insert(0,os.environ.get('SCRIPT_DIR','audio')); from script import SCENES, SUBS
 voice, rate, out = sys.argv[1], sys.argv[2], sys.argv[3]
 disp=''.join(SCENES)
 # build spoken text with char map spoken->display span

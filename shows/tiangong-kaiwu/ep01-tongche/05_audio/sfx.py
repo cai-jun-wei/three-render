@@ -1,12 +1,12 @@
 import numpy as np, wave, json, subprocess
 from scipy.ndimage import uniform_filter1d
-SR=48000; TL=json.load(open('src/timeline.json')); DUR=TL['duration']; N=int(SR*(DUR+0.05))
+SR=48000; TL=json.load(open('04_animation/src/timeline.json')); DUR=TL['duration']; N=int(SR*(DUR+0.05))
 t=np.arange(N)/SR; rng=np.random.default_rng(7)
 def sst(a,b,x): u=np.clip((x-a)/(b-a),0,1); return u*u*(3-2*u)
 def bp(x,lo,hi):
     X=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/SR); X[(f<lo)|(f>hi)]=0; return np.fft.irfft(X,len(x))
 sfx=np.zeros(N); mus=np.zeros(N)
-WA=json.load(open('src/warp.json')); WN=np.array([a for a,b in WA]); WO=np.array([b for a,b in WA])
+WA=json.load(open('04_animation/src/warp.json')); WN=np.array([a for a,b in WA]); WO=np.array([b for a,b in WA])
 to=np.interp(t,WN,WO)
 inv=lambda x: float(np.interp(x,WO,WN))
 def put(buf,a,seg,g=1.0,raw=False):
@@ -90,8 +90,8 @@ while tb<DUR-1.0:
     if b in (1,7): hat(a,0.08)
     tb+=beat/2; i+=1
 mus=mus/(np.max(np.abs(mus))+1e-9)*(sst(0.1,0.6,t))*(1-sst(DUR-1.2,DUR-0.1,t))
-subprocess.run(['ffmpeg','-y','-v','error','-i','audio/voice.mp3','-ar',str(SR),'-ac','1','audio/voice.wav'],check=True)
-w=wave.open('audio/voice.wav'); v=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768.0; w.close()
+subprocess.run(['ffmpeg','-y','-v','error','-i','05_audio/voice.mp3','-ar',str(SR),'-ac','1','05_audio/voice.wav'],check=True)
+w=wave.open('05_audio/voice.wav'); v=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768.0; w.close()
 voice=np.zeros(N); voice[:min(N,len(v))]=v[:N]
 win=int(0.05*SR); rms=np.sqrt(np.convolve(voice**2,np.ones(win)/win,'same'))
 act=np.clip(rms/0.03,0,1); k=int(0.25*SR); act=np.convolve(act,np.ones(k)/k,'same'); duck=1-0.5*np.clip(act,0,1)
@@ -105,4 +105,4 @@ for it in range(4):
     out=limit(out); out=out*10**((-14-meter.integrated_loudness(out))/20)
 out=limit(out)
 print('final',round(meter.integrated_loudness(out),2),'peak',round(np.max(np.abs(out)),3))
-d=(np.clip(out,-1,1)*32767).astype(np.int16); o=wave.open('audio/mix.wav','wb'); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes(d.tobytes()); o.close()
+d=(np.clip(out,-1,1)*32767).astype(np.int16); o=wave.open('05_audio/mix.wav','wb'); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes(d.tobytes()); o.close()

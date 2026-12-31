@@ -1,5 +1,5 @@
 import json, re
-V=json.load(open('audio/voice.json')); disp=V['disp']; W=V['words']
+V=json.load(open('05_audio/voice.json')); disp=V['disp']; W=V['words']
 PHR=("水往低处流。|可这个轮子，|没有电，|也没有人推，|却把水|送上了高处。|"
 "一个人踩一整天水车，|大约只能浇5亩田；|它昼夜不停，|能管100亩。|"
 "它叫筒车。|一千多年前，|中国的河边|就转着它。|"
@@ -36,5 +36,5 @@ for p in PHR.split('|'):
     pos+=len(p)
 
 dur=round(W[-1]['end']+0.9,3)
-json.dump(dict(duration=dur,phrases=phrases),open('src/timeline.json','w'),ensure_ascii=False,indent=0)
+json.dump(dict(duration=dur,phrases=phrases),open('04_animation/src/timeline.json','w'),ensure_ascii=False,indent=0)
 print(dur,len(phrases))

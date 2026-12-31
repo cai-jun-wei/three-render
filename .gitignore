@@ -6,3 +6,8 @@ src/fonts/
 frames/
 qa/
 __pycache__/
+**/08_delivery/out/
+**/05_audio/*.mp3
+**/05_audio/*.wav
+**/04_animation/src/fonts/
+**/07_qa/s_*.jpg

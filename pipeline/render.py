@@ -2,11 +2,12 @@ import asyncio, sys, os, time, mimetypes, json
 from playwright.async_api import async_playwright
 import os
 ROOT=os.environ.get('PROJ', os.getcwd())
-SRC=ROOT+'/src'
+SRC=os.environ.get('SRC', ROOT+'/src')
+QA=os.environ.get('QA', ROOT+'/qa')
 
 async def route(r):
     path=r.request.url.split('http://dk.local/',1)[1].split('?')[0]
-    fp = ROOT+'/'+path if path.startswith('node_modules/') else SRC+'/'+path
+    fp = os.environ.get('NODE_ROOT', ROOT)+'/'+path if path.startswith('node_modules/') else SRC+'/'+path
     if not os.path.exists(fp): await r.fulfill(status=404, body='nf'); return
     ct = 'text/javascript' if fp.endswith('.js') else (mimetypes.guess_type(fp)[0] or 'application/octet-stream')
     await r.fulfill(status=200, body=open(fp,'rb').read(), headers={'Content-Type':ct,'Access-Control-Allow-Origin':'*'})
@@ -32,7 +33,7 @@ async def main():
         elif mode=='still':
             for t in sys.argv[2].split(','):
                 t0=time.time(); await pg.evaluate(f'window.seekTo({t})')
-                await pg.screenshot(path=f'{ROOT}/qa/s_{t}.jpg', type='jpeg', quality=90)
+                await pg.screenshot(path=f'{QA}/s_{t}.jpg', type='jpeg', quality=90)
                 print(t, round(time.time()-t0,2))
         else:
             fps=float(sys.argv[2]); f0=int(sys.argv[3]); f1=int(sys.argv[4]); budget=float(sys.argv[5]) if len(sys.argv)>5 else 100
