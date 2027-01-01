@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'NSC';src:url(fonts/NotoSansSC-Black.otf);font-weight:900}
+@font-face{font-family:'NSC';src:url(fonts/NotoSansSC-Bold.otf);font-weight:700}
+@font-face{font-family:'SER';src:url(fonts/serif.otf);font-weight:700}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#E9DDC8}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#ov{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+#flash{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#FFF8EC;opacity:0}
+#cap{position:absolute;left:40px;right:40px;top:1470px;height:160px;display:flex;align-items:center;justify-content:center;
+ font-family:NSC;font-weight:900;font-size:80px;letter-spacing:2px;color:#fff;white-space:nowrap;
+ -webkit-text-stroke:12px #2A1D14;paint-order:stroke fill;text-shadow:0 6px 0 rgba(42,29,20,.35)}
+#cap span{display:inline-block}
+#hl{position:absolute;left:0;right:0;top:250px;text-align:center;font-family:NSC;white-space:nowrap}
+.h{position:absolute;left:0;right:0;text-align:center;-webkit-text-stroke:14px #2A1D14;paint-order:stroke fill;color:#fff}
+.h .big{font-weight:900;font-size:150px;line-height:1.1;letter-spacing:4px}
+.h .mid{font-weight:900;font-size:104px;line-height:1.15;letter-spacing:3px}
+.h .sm{font-weight:900;font-size:66px;line-height:1.2;letter-spacing:3px}
+.o{color:#FF8A2A}.b{color:#4FC3E8}.r{color:#FF5148}.g{color:#7ED957}
+#badge{position:absolute;left:36px;top:84px;padding:12px 22px;border-radius:40px;background:rgba(42,29,20,.72);color:#FFF3E0;font-family:NSC;font-weight:700;font-size:30px;letter-spacing:2px;opacity:0}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<svg id="ov" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div id="hl"></div>
+<div id="cap"></div>
+<div id="badge">原创3D动画</div>
+<div id="flash"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="main.js"></script>
+</body></html>
