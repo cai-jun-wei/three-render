@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'NSC';src:url(fonts/NotoSansSC-Black.otf);font-weight:900}
+@font-face{font-family:'NSC';src:url(fonts/NotoSansSC-Bold.otf);font-weight:700}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#9FB7C8}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#cap{position:absolute;left:40px;right:40px;top:1120px;height:90px;display:flex;align-items:center;justify-content:center;
+ font-family:NSC;font-weight:700;font-size:54px;letter-spacing:2px;color:#fff;white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.9)}
+.lb{position:absolute;transform:translate(-50%,-50%);font-family:NSC;font-weight:900;font-size:58px;color:#fff;white-space:nowrap;-webkit-text-stroke:10px #1E1A16;paint-order:stroke fill;letter-spacing:2px}
+.lb.y{color:#FFD23A}
+#badge{position:absolute;left:36px;top:84px;padding:10px 20px;border-radius:40px;background:rgba(30,26,22,.55);color:#FFF3E0;font-family:NSC;font-weight:700;font-size:28px;letter-spacing:2px}
+#flash{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#fff;opacity:0}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="labels"></div>
+<div id="cap"></div>
+<div id="badge">原创3D动画</div>
+<div id="flash"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="main.js"></script>
+</body></html>
